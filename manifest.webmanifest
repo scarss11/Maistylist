@@ -3,8 +3,8 @@
   "short_name": "MAISTYLIST",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#1e122c",
-  "theme_color": "#1e122c",
+  "background_color": "#101111",
+  "theme_color": "#101111",
   "icons": [
     { "src": "assets/img/marca/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/img/marca/icon-512.png", "sizes": "512x512", "type": "image/png" }

@@ -3,107 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAISTYLIST · Reserva tu cita</title>
-<meta name="description" content="MAISTYLIST, estilista integral. Reserva en línea cabello, uñas, maquillaje, cejas, pestañas, facial, pedicure y depilación.">
-<meta name="theme-color" content="#1e122c">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://scarss11.github.io/Maistylist/">
-<meta property="og:title" content="MAISTYLIST · Reserva tu cita">
-<meta property="og:description" content="Elige tu servicio, día y hora en un minuto.">
-<meta property="og:locale" content="es_CO">
-<meta property="og:image" content="https://scarss11.github.io/Maistylist/assets/img/marca/og-imagen.jpg?v=2">
-<meta property="og:image:secure_url" content="https://scarss11.github.io/Maistylist/assets/img/marca/og-imagen.jpg?v=2">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MAISTYLIST · Estilista Integral">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MAISTYLIST · Reserva tu cita">
-<meta name="twitter:description" content="Elige tu servicio, día y hora en un minuto.">
-<meta name="twitter:image" content="https://scarss11.github.io/Maistylist/assets/img/marca/og-imagen.jpg?v=2">
+<title>MAISTYLIST · Estilista Integral</title>
+<meta name="description" content="MAISTYLIST, estilista integral: colorimetría, alisados, hidratación capilar, cortes, peinados, maquillaje, depilación, manicura y pedicura. Agenda tu cita en línea.">
+<meta name="theme-color" content="#101111">
+<meta property="og:title" content="MAISTYLIST · Estilista Integral">
+<meta property="og:description" content="Mira nuestros servicios y agenda tu cita en un minuto.">
+<meta property="og:image" content="assets/img/marca/og-imagen.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/marca/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
 
-<section class="hero" aria-label="Servicios">
-  <header class="top">
-    <a class="marca" href="#"><img src="assets/img/marca/logo-claro.png" alt="MAISTYLIST · Estilista Integral"></a>
-    <a class="btn vid" href="#reserva">Reservar cita</a>
-  </header>
-  <div class="track" id="track" tabindex="0" aria-roledescription="carrusel"></div>
-  <div class="barra" aria-hidden="true"><i id="progreso"></i></div>
-  <div class="pista" id="pista"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5 14.5 12 9 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Desliza para ver más</div>
-  <div class="rail">
-    <div class="thumbs" id="thumbs" role="tablist" aria-label="Elige un servicio"></div>
-    <div class="flechas">
-      <button class="fl" id="ant" aria-label="Servicio anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="fl" id="sig" aria-label="Servicio siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
+<!-- Barra superior: marca + las dos vistas -->
+<header class="top">
+  <div class="top-in">
+    <a class="marca" href="#inicio"><img src="assets/img/marca/logo-transparente.png" alt="MAISTYLIST · Estilista Integral"></a>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="#inicio" data-vista="inicio">Servicios</a>
+      <a href="#agendar" data-vista="agendar">Agendar</a>
+    </nav>
   </div>
-</section>
+</header>
 
-<main id="reserva">
-  <div class="intro" id="intro"></div>
-  <div class="cats" id="cats" aria-label="Categorías"></div>
-
-  <section class="sec">
-    <h3><em>1</em>Elige tu servicio</h3>
-    <p class="ayuda">Puedes sumar varios, incluso de otras categorías.</p>
-    <div class="lista" id="lista"></div>
-    <p class="nota">Servicios y precios de ejemplo: se conectan a tu catálogo real.</p>
+<!-- ============ VISTA 1 · SERVICIOS ============ -->
+<div id="vista-inicio" class="vista">
+  <section class="intro">
+    <p class="eyebrow">Estilista integral</p>
+    <h1>Nuestros servicios</h1>
+    <p class="lead">Cabello, maquillaje, depilación, manos y pies. Mira lo que incluye cada categoría y toca Agendar para elegir tu servicio.</p>
   </section>
 
-  <section class="sec">
-    <h3><em>2</em>¿Qué día?</h3>
-    <p class="ayuda">Los días con punto verde tienen cupo.</p>
-    <div class="dias" id="dias"></div>
+  <nav class="chips" id="chips" aria-label="Ir a una categoría"></nav>
+
+  <main class="catalogo" id="catalogo"></main>
+
+  <section class="cierre">
+    <h2>¿Cómo agendar?</h2>
+    <ol class="pasos">
+      <li><b>Elige</b><span>uno o varios servicios</span></li>
+      <li><b>Aparta</b><span>el día y la hora</span></li>
+      <li><b>Confirma</b><span>por WhatsApp</span></li>
+    </ol>
+    <a class="btn vino" href="#agendar">Agendar mi cita</a>
+  </section>
+</div>
+
+<!-- ============ VISTA 2 · AGENDAR ============ -->
+<div id="vista-agendar" class="vista" hidden>
+  <section class="intro">
+    <p class="eyebrow">Agenda en línea</p>
+    <h1>Agenda tu cita</h1>
+    <p class="lead">Elige tus servicios, el día y la hora. Te confirmamos por WhatsApp.</p>
   </section>
 
-  <section class="sec">
-    <h3><em>3</em>¿A qué hora?</h3>
-    <div id="horas"><div class="vacio">Primero elige un día.</div></div>
-  </section>
+  <main class="agenda">
+    <section class="paso">
+      <h2><span class="num">1</span>¿Qué te hacemos?</h2>
+      <p class="ayuda">Abre una categoría y marca uno o varios servicios. Los tiempos son aproximados.</p>
+      <div id="elegir"></div>
+    </section>
 
-  <section class="sec">
-    <h3><em>4</em>Tus datos</h3>
-    <form class="campos" id="form" novalidate>
-      <label>Nombre completo<input id="nombre" autocomplete="name" placeholder="Ej. Laura Gómez"></label>
-      <label>Celular (WhatsApp)<input id="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 300 123 4567"></label>
-      <label>Notas para tu profesional (opcional)<textarea id="notas" placeholder="Diseño que te gusta, alergias, referencias…"></textarea></label>
-      <div class="err" id="err" role="alert"></div>
-    </form>
-  </section>
+    <section class="paso">
+      <h2><span class="num">2</span>¿Qué día?</h2>
+      <p class="ayuda">Toca un día con punto verde.</p>
+      <div id="dias"></div>
+    </section>
 
-  <div class="aviso"><b>Aviso:</b> solo pedimos abono en los servicios que lo indican, y solo a los datos que aparecen en esta página al reservar. Nunca te pedimos claves ni datos de tu banco. Si alguien te escribe desde otro número pidiendo dinero, no somos nosotros.</div>
-</main>
+    <section class="paso">
+      <h2><span class="num">3</span>¿A qué hora?</h2>
+      <div id="horas"><div class="vacio">Primero elige un día.</div></div>
+    </section>
 
-<footer>
-  <img src="assets/img/marca/logo-transparente.png" alt="MAISTYLIST · Estilista Integral">
-  <div>Estilista integral · Cabello · Uñas · Maquillaje · Cejas · Pestañas · Facial</div>
-</footer>
+    <section class="paso">
+      <h2><span class="num">4</span>Tus datos</h2>
+      <form class="campos" id="form" novalidate>
+        <label>Nombre completo<input id="nombre" autocomplete="name" placeholder="Ej. Laura Gómez"></label>
+        <label>Celular (WhatsApp)<input id="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 300 123 4567"></label>
+        <label>Cuéntanos qué quieres (opcional)<textarea id="notas" placeholder="Color que te gusta, largo del corte, tipo de evento, referencias…"></textarea></label>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+    </section>
+  </main>
 
-<div class="res" id="res" aria-live="polite">
-  <div class="txt"><b id="resT">Elige un servicio</b><small id="resS"></small></div>
-  <div class="res-acc">
-    <button class="btn oro" id="confirmar" type="button" disabled>Continuar</button>
-    <button class="xsel" id="limpiar" type="button" hidden aria-label="Cerrar esta selección"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <div class="res" id="res" aria-live="polite">
+    <div class="elegidos" id="elegidos" hidden></div>
+    <div class="res-fila">
+      <div class="txt"><b id="resT">Elige un servicio</b><small id="resS"></small></div>
+      <button class="btn oro" id="confirmar" type="button" disabled>Continuar</button>
+    </div>
   </div>
 </div>
 
-<div class="capa" id="capa" role="dialog" aria-modal="true" aria-label="Factura de tu cita">
+<footer>
+  <img src="assets/img/marca/logo-claro.png" alt="MAISTYLIST · Estilista Integral">
+  <p>Colorimetría · Alisados · Hidratación · Cortes · Peinados · Maquillaje · Depilación · Manicura y pedicura</p>
+</footer>
+
+<div class="capa" id="capa" role="dialog" aria-modal="true" aria-labelledby="capaT">
   <div class="hoja">
-    <article class="factura" id="factura" aria-labelledby="capaT"></article>
+    <h3 id="capaT">Revisa tu cita</h3>
+    <p class="ayuda">Al enviarla por WhatsApp te confirmamos el espacio.</p>
+    <dl id="detalle"></dl>
     <div class="acc">
-      <button class="btn wa" id="enviar" type="button">Enviar factura por WhatsApp</button>
-      <button class="btn vid" id="copiar" type="button">Copiar mensaje</button>
-      <button class="cerrar" id="cerrar" type="button">Volver y editar</button>
-      <p class="fac-estado" id="facEstado" role="status"></p>
+      <a class="btn wa" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn linea" id="copiar">Copiar mensaje</button>
+      <button class="cerrar" id="cerrar">Volver y editar</button>
     </div>
   </div>
 </div>
