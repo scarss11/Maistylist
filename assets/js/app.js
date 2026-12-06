@@ -3,6 +3,10 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const dur = m => m < 60 ? m + ' min' : Math.floor(m/60) + ' h' + (m%60 ? ' ' + m%60 + ' min' : '');
+const hasta = x => x.max || x.min;
+const durRango = (a, b) => a === b ? dur(a) : dur(a) + ' – ' + dur(b);
+const tiempo = x => durRango(x.min, hasta(x));
+const nServ = n => n + (n === 1 ? ' servicio' : ' servicios');
 const DS = ['dom','lun','mar','mié','jue','vie','sáb'], MS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const h12 = m => { const h = Math.floor(m/60), mm = m%60; return (h%12||12) + ':' + String(mm).padStart(2,'0') + (h<12?' a. m.':' p. m.'); };
 const ls = { get(k){ try { return JSON.parse(localStorage.getItem('maistylist_'+k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem('maistylist_'+k, JSON.stringify(v)); } catch(e){} } };
@@ -18,7 +22,7 @@ const R = { sel: [], fecha: null, hora: null, abiertas: new Set() };
 /* Foto nueva y, si no existe, la de respaldo */
 const img = (c, cls = '', extra = '') =>
   `<img class="${cls}" src="assets/img/servicios/nuevas/${c.foto}" alt="" ${extra} onerror="this.onerror=null;this.src='assets/img/servicios/${c.respaldo}'">`;
-const rango = c => { const ms = c.items.map(i => i.min); const a = Math.min(...ms), b = Math.max(...ms); return a === b ? dur(a) : 'de ' + dur(a) + ' a ' + dur(b); };
+const rango = c => durRango(Math.min(...c.items.map(i => i.min)), Math.max(...c.items.map(hasta)));
 
 /* ================= Vistas ================= */
 function mostrar() {
@@ -38,7 +42,7 @@ addEventListener('hashchange', () => { if (location.hash === '#agendar' || locat
 
 /* ================= Vista 1: catálogo ================= */
 const grupos = [...new Set(SERVICIOS.map(c => c.grupo))];
-const corto = { 'Hidratación capilar':'Hidratación', 'Depilación tradicional':'Depilación', 'Manicura y pedicura':'Manos y pies' };
+const corto = { 'Hidratación capilar':'Hidratación', 'Aminoácidos y keratina':'Aminoácidos', 'Manicura y pedicura':'Manos y pies', 'Cepillado y/o planchado':'Cepillado' };
 $('#chips').innerHTML = SERVICIOS.map(c => `<a href="#cat-${c.id}" data-cat="${c.id}">${corto[c.nombre] || c.nombre}</a>`).join('');
 function pintarCatalogo() {
   $('#catalogo').innerHTML = grupos.map(g => `<h2 class="grupo-t">${g}</h2><div class="tarjetas">` +
@@ -48,7 +52,7 @@ function pintarCatalogo() {
           <h3>${c.nombre}</h3>
           <p class="res-cat">${c.resumen}</p>
           <ul class="etiquetas" aria-label="Servicios de ${c.nombre}">${c.items.map(it => `<li>${it.n}</li>`).join('')}</ul>
-          <p class="meta">${c.items.length} servicios · ${rango(c)}</p>
+          <p class="meta">${nServ(c.items.length)} · ${rango(c)}</p>
         </div>
         <div class="abrir-wrap"><button class="abrir" data-agendar="${c.id}">Agendar</button></div>
       </article>`).join('') + `</div>`).join('');
@@ -76,10 +80,10 @@ function pintarElegir() {
   $('#elegir').innerHTML = SERVICIOS.map(c => {
     const abierta = R.abiertasAg.has(c.id), n = R.sel.filter(s => OPC[s].cat.id === c.id).length;
     return `<div class="acord">
-      <button aria-expanded="${abierta}" aria-controls="o-${c.id}" data-cat="${c.id}">${img(c)}<span><b>${c.nombre}</b><small>${c.items.length} servicios</small></span>${n ? `<span class="badge" aria-label="${n} elegidos">${n}</span>` : '<span></span>'}${flecha}</button>
+      <button aria-expanded="${abierta}" aria-controls="o-${c.id}" data-cat="${c.id}">${img(c)}<span><b>${c.nombre}</b><small>${nServ(c.items.length)}</small></span>${n ? `<span class="badge" aria-label="${n} elegidos">${n}</span>` : '<span></span>'}${flecha}</button>
       <div id="o-${c.id}" ${abierta ? '' : 'hidden'}>
         ${c.items.map((it,i) => { const id = c.id+'-'+i, on = R.sel.includes(id);
-          return `<button class="opc${on?' on':''}" data-s="${id}" aria-pressed="${on}"><span class="ck">✓</span><span><b>${it.n}</b><small>${it.d}</small><span class="t">aprox. ${dur(it.min)}</span></span></button>`; }).join('')}
+          return `<button class="opc${on?' on':''}" data-s="${id}" aria-pressed="${on}"><span class="ck">✓</span><span><b>${it.n}</b><small>${it.d}</small><span class="t">aprox. ${tiempo(it)}</span></span></button>`; }).join('')}
       </div></div>`; }).join('');
 }
 $('#elegir').addEventListener('click', e => {
@@ -156,11 +160,11 @@ function quitarServicio(id) {
   resumen();
 }
 function resumen() {
-  const s = R.sel.map(id => OPC[id]), min = s.reduce((a,x) => a + x.min, 0);
+  const s = R.sel.map(id => OPC[id]), tSel = s.length ? durRango(s.reduce((a,x) => a + x.min, 0), s.reduce((a,x) => a + hasta(x), 0)) : '';
   $('#elegidos').hidden = !s.length;
   $('#elegidos').innerHTML = s.map(x => `<button type="button" class="quitar" data-q="${x.id}" aria-label="Quitar ${esc(x.n)}">${esc(x.n)}<i aria-hidden="true">×</i></button>`).join('');
   $('#resT').textContent = s.length ? (s.length === 1 ? s[0].n : s.length + ' servicios') : 'Elige un servicio';
-  $('#resS').textContent = s.length ? 'aprox. ' + dur(min) + (R.fecha ? ' · ' + fechaLarga(R.fecha) + (R.hora != null ? ', ' + h12(R.hora) : '') : '') : 'Puedes elegir varios';
+  $('#resS').textContent = s.length ? 'aprox. ' + tSel + (R.fecha ? ' · ' + fechaLarga(R.fecha) + (R.hora != null ? ', ' + h12(R.hora) : '') : '') : 'Puedes elegir varios';
   $('#confirmar').disabled = !s.length;
   $('#confirmar').textContent = s.length && R.fecha && R.hora != null ? 'Confirmar' : !R.fecha ? 'Elegir día' : 'Elegir hora';
 }
@@ -175,9 +179,9 @@ $('#confirmar').onclick = () => {
     return irA('#form');
   }
   $('#err').textContent = ''; ls.set('cliente', { nombre, tel });
-  const s = R.sel.map(id => OPC[id]), min = s.reduce((a,x) => a + x.min, 0), notas = $('#notas').value.trim();
+  const s = R.sel.map(id => OPC[id]), tSel = durRango(s.reduce((a,x) => a + x.min, 0), s.reduce((a,x) => a + hasta(x), 0)), notas = $('#notas').value.trim();
   $('#detalle').innerHTML = `<dt>Servicios</dt><dd>${s.map(x => esc(x.cat.nombre) + ': ' + esc(x.n)).join('<br>')}</dd>` +
-    `<dt>Fecha</dt><dd>${fechaLarga(R.fecha)}</dd><dt>Hora</dt><dd>${h12(R.hora)}</dd><dt>Tiempo aprox.</dt><dd>${dur(min)}</dd><dt>A nombre de</dt><dd>${esc(nombre)}</dd>` +
+    `<dt>Fecha</dt><dd>${fechaLarga(R.fecha)}</dd><dt>Hora</dt><dd>${h12(R.hora)}</dd><dt>Tiempo aprox.</dt><dd>${tSel}</dd><dt>A nombre de</dt><dd>${esc(nombre)}</dd>` +
     (notas ? `<dt>Notas</dt><dd>${esc(notas)}</dd>` : '');
   const msg = `Hola MAISTYLIST, quiero agendar:\n${s.map(x => '• ' + x.cat.nombre + ': ' + x.n).join('\n')}\n📅 ${fechaLarga(R.fecha)}, ${h12(R.hora)}\n👤 ${nombre} · ${tel}${notas ? '\n📝 ' + notas : ''}`;
   $('#enviar').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
